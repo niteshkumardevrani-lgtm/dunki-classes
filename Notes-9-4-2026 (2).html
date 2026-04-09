@@ -1,0 +1,217 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUNKi Classes - PRO</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* Header */
+header {
+    background: #0d47a1;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: center;
+    background: #1565c0;
+}
+nav a {
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+}
+nav a:hover {
+    background: #0d47a1;
+}
+
+/* Sections */
+section {
+    padding: 20px;
+    text-align: center;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.card {
+    background: #f1f1f1;
+    margin: 10px;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    margin: 5px;
+    width: 80%;
+}
+
+/* Buttons */
+button {
+    padding: 10px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Quiz */
+.quiz {
+    max-width: 500px;
+    margin: auto;
+}
+
+/* WhatsApp */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: green;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DUNKi Classes</h1>
+<p>📞 7579021729</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#test">Test</a>
+<a href="#login">Login</a>
+</nav>
+
+<!-- Home -->
+<section id="home">
+<h2>UPSC | UKPCS | UPPCS | UKSSSC</h2>
+<p>Best Coaching Platform</p>
+<button onclick="call()">📞 Call</button>
+<button onclick="whatsapp()">💬 WhatsApp</button>
+</section>
+
+<!-- Courses -->
+<section id="courses">
+<h2>Our Courses</h2>
+<div class="cards">
+<div class="card">UPSC <br><button onclick="join()">Join</button></div>
+<div class="card">UKPCS <br><button onclick="join()">Join</button></div>
+<div class="card">UPPCS <br><button onclick="join()">Join</button></div>
+<div class="card">UKSSSC <br><button onclick="join()">Join</button></div>
+</div>
+</section>
+
+<!-- Test -->
+<section id="test">
+<h2>Test Series</h2>
+<div class="quiz">
+<p id="q"></p>
+<div id="options"></div>
+<button onclick="next()">Next</button>
+<p id="score"></p>
+</div>
+</section>
+
+<!-- Login -->
+<section id="login">
+<h2>Login / Register</h2>
+<input id="user" placeholder="Username">
+<input id="pass" placeholder="Password">
+<br>
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+</section>
+
+<a class="whatsapp" href="https://wa.me/917579021729">💬</a>
+
+<script>
+// Call & WhatsApp
+function call(){ window.location.href="tel:7579021729"; }
+function whatsapp(){ window.location.href="https://wa.me/917579021729"; }
+function join(){ alert("Contact: 7579021729"); }
+
+// Login/Register
+function register(){
+    localStorage.setItem(user.value, pass.value);
+    msg.innerText="Registered ✅";
+}
+function login(){
+    if(localStorage.getItem(user.value) === pass.value){
+        msg.innerText="Login Success ✅";
+    } else {
+        msg.innerText="Wrong ❌";
+    }
+}
+
+// Quiz System
+let questions = [
+    {q:"Capital of India?", o:["Delhi","Mumbai","Lucknow"], a:"Delhi"},
+    {q:"UP capital?", o:["Lucknow","Delhi","Dehradun"], a:"Lucknow"},
+    {q:"UK capital?", o:["Dehradun","Shimla","Jaipur"], a:"Dehradun"}
+];
+
+let i=0, score=0;
+
+function load(){
+    q.innerText = questions[i].q;
+    options.innerHTML="";
+    questions[i].o.forEach(opt=>{
+        let btn=document.createElement("button");
+        btn.innerText=opt;
+        btn.onclick=()=>check(opt);
+        options.appendChild(btn);
+    });
+}
+
+function check(ans){
+    if(ans===questions[i].a){ score++; }
+}
+
+function next(){
+    i++;
+    if(i<questions.length){
+        load();
+    } else {
+        scoreText = "Score: "+score+"/"+questions.length;
+        document.getElementById("score").innerText = scoreText;
+    }
+}
+
+load();
+</scri</pre>
+        </body>
+    </html>
